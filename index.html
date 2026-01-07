@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>الموقع الرسمي لدروس JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js"></script>
+    
+</head>
+<body>
+<header>
+    <button class="nav-toggle" id="navToggle" aria-label="قائمة">☰</button>
+    <div style="flex:1">
+        <h1>منصة JavaScript التعليمية</h1>
+        <p>موقع رسمي لتعليم البرمجة خطوة بخطوة</p>
+    </div>
+</header>
+<nav id="mainNav">
+    <a href="#home">الرئيسية</a>
+    <a href="#courses">الدروس</a>
+    <a href="#about">من نحن</a>
+    <a href="#contact">تواصل معنا</a>
+</nav>
+<section id="home">
+    <h2>مرحبا بك</h2>
+    <p>مرحبًا بك في منصة JavaScript التعليمية، منصة تهدف إلى تقديم محتوى تعليمي مبسّط واحترافي لتعلّم لغة JavaScript من الأساسيات وحتى المفاهيم المتقدمة.</p>
+    <p>نحرص على تقديم دروس منظمة، وأمثلة واضحة، تساعد الطلاب والمبتدئين على بناء أساس قوي في البرمجة، وتنمية مهاراتهم بطريقة عملية وسلسة.</p>
+    <p>تم تصميم هذه المنصة لأغراض تعليمية، وهي مناسبة للطلاب، والمبتدئين، وكل من يرغب في دخول عالم البرمجة وتطوير الويب.</p>
+</section>
+<section id="courses">
+    <h2>الوحدات التعليمية</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>الوحدة الأولى</h3>
+            <p>أساسيات JavaScript والمتغيرات.</p>
+            <p><button type="button" id="openLesson1">عرض الوحدة الأولى</button></p>
+        </div>
+        <div class="card">
+            <h3>الوحدة الثانية</h3>
+            <p>الدوال والشروط.</p>
+            <p><button type="button" id="openLesson2">عرض الوحدة الثانية</button></p>
+        </div>
+        <div class="card">
+            <h3>الوحدة الثالثة</h3>
+            <p>الحلقات والمصفوفات.</p>
+            <p><button type="button" id="openLesson3">عرض الوحدة الثالثة</button></p>
+        </div>
+    </div>
+</section>
+<section id="about">
+    <h2>من نحن</h2>
+    <p>نحن فريق تعليمي يهدف إلى تبسيط البرمجة للطلاب العرب.</p>
+</section>
+<section id="contact">
+    <h2>تواصل معنا</h2>
+    <p><button type="button" id="openContactModal">عرض نافذة تواصل معنا</button></p>
+    <form id="contactForm" onsubmit="sendMessage(event)">
+        <input type="text" id="name" placeholder="اسمك" required>
+        <input type="email" id="email" placeholder="بريدك الإلكتروني" required>
+        <textarea id="message" placeholder="رسالتك" required></textarea>
+        <button type="submit">إرسال</button>
+    </form>
+</section>
+<footer>
+    <p>© 2026 منصة JavaScript التعليمية - جميع الحقوق محفوظة</p>
+</footer>
+</footer>
+
+<!-- Contact modal (تجريبي) -->
+<div id="contactModal" class="modal" aria-hidden="true">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content" role="dialog" aria-modal="true">
+        <button class="modal-close" id="closeModal" aria-label="إغلاق">×</button>
+        <h2>تواصل معنا</h2>
+        <p>نحن سعداء بتواصلك معنا.</p>
+        <p>يهدف هذا النموذج إلى التجربة والتوضيح فقط، ولا يتم إرسال أي رسائل حقيقية.</p>
+        <p>إذا كان لديك أي استفسار حول الدروس أو المحتوى التعليمي، يمكنك كتابة رسالتك وسنكون سعداء بخدمتك مستقبلاً.</p>
+        <h3>بيانات التواصل (وهمية):</h3>
+        <ul>
+            <li>البريد الإلكتروني: info@js-education.example</li>
+            <li>رقم الهاتف: 000 123 4567</li>
+            <li>ساعات العمل: من الأحد إلى الخميس – 9:00 ص إلى 5:00 م</li>
+            <li>العنوان: مركز التعليم الرقمي – الطابق الثاني (عنوان تجريبي)</li>
+        </ul>
+        <p><strong>ملاحظة:</strong> هذا القسم تجريبي لأغراض تعليمية ولا يتم حفظ أو إرسال البيانات المدخلة.</p>
+    </div>
+</div>
+
+<!-- Lesson 1 modal -->
+<div id="lesson1Modal" class="modal" aria-hidden="true">
+    <div class="modal-overlay" id="lesson1Overlay"></div>
+    <div class="modal-content" role="dialog" aria-modal="true">
+        <button class="modal-close" id="closeLesson1" aria-label="إغلاق">×</button>
+        <h2>الوحدة الأولى — Objects in JavaScript</h2>
+        <div class="code-block">
+            <pre><code>// ============================================
+// Chapter 1: Objects in JavaScript
+// ============================================
+
+// ----------------------------
+// 1. What is an Object?
+// ----------------------------
+// An object in JavaScript is a special data type used to store data in the form of key-value pairs.
+// Each key is a string, and each value can be any data type.
+
+// Example: Representing a student
+const student = {
+    name: "Ali",
+    age: 22,
+    grade: "A",
+    courses: ["Math", "Physics", "Programming"]
+};
+
+// ----------------------------
+// 2. Why Use Objects?
+// ----------------------------
+// Objects allow you to store structured data together — making your code cleaner and easier to manage.
+
+// Instead of:
+const studentName = "Ali";
+const studentAge = 22;
+const studentGrade = "A";
+
+// Use an object:
+const studentObject = {
+    name: "Ali",
+    age: 22,
+    grade: "A"
+};
+
+// ----------------------------
+// 3. Creating Objects
+// ----------------------------
+
+// Method 1: Object Literal Notation
+const car = {
+    brand: "Toyota",
+    model: "Camry",
+    year: 2020
+};
+
+// Method 2: Constructor Function
+function Student(name, age, grade) {
+    this.name = name;
+    this.age = age;
+    this.grade = grade;
+}
+const student1 = new Student("Sara", 21, "B");
+
+// Method 3: ES6 Class Syntax
+class Car {
+    constructor(brand, year) {
+        this.brand = brand;
+        this.year = year;
+    }
+}
+const myCar = new Car("Honda", 2022);
+
+// ----------------------------
+// 4. Accessing Object Properties
+// ----------------------------
+
+// Dot Notation
+console.log(student.name); // Output: Ali
+
+// Bracket Notation
+console.log(student["age"]); // Output: 22
+
+// ----------------------------
+// 5. Modifying Object Properties
+// ----------------------------
+
+student.age = 23; // Dot notation
+student["grade"] = "A+"; // Bracket notation
+
+// ----------------------------
+// 6. Adding New Properties
+// ----------------------------
+
+student.phone = "0551234567"; // Dot notation
+student["nationality"] = "Saudi"; // Bracket notation
+
+// ----------------------------
+// 7. Methods in Objects
+// ----------------------------
+// Methods are functions stored as object properties.
+
+const calculator = {
+    add: function(a, b) {
+        return a + b;
+    },
+    subtract(a, b) { // Shorthand syntax
+        return a - b;
+    }
+};
+
+console.log(calculator.add(5, 3)); // Output: 8
+console.log(calculator.subtract(10, 4)); // Output: 6
+
+// ----------------------------
+// 8. Iteration in Objects
+// ----------------------------
+
+const person = {
+    name: "Mohammed",
+    age: 30,
+    job: "Engineer"
+};
+
+// for...in loop
+console.log("for...in loop:");
+for (let key in person) {
+    console.log(`${key}: ${person[key]}`);
+}
+
+// Object.keys()
+console.log("Object.keys():", Object.keys(person)); // ["name", "age", "job"]
+
+// Object.values()
+console.log("Object.values():", Object.values(person)); // ["Mohammed", 30, "Engineer"]
+
+// Object.entries()
+console.log("Object.entries():");
+Object.entries(person).forEach(([key, value]) => {
+    console.log(`${key}: ${value}`);
+});
+
+// ----------------------------
+// 9. JSON in JavaScript
+// ----------------------------
+// JSON stands for JavaScript Object Notation.
+// It is a lightweight format for storing and exchanging data.
+
+// Example JSON string
+const jsonString = '{"name":"Fatima","age":25,"city":"Riyadh"}';
+
+// Convert JSON string to JavaScript object
+const jsonObject = JSON.parse(jsonString);
+console.log("Parsed JSON:", jsonObject);
+
+// Convert JavaScript object to JSON string
+const jsObject = { name: "Khalid", age: 28, city: "Jeddah" };
+const newJsonString = JSON.stringify(jsObject);
+console.log("JSON string:", newJsonString);
+
+// ----------------------------
+// 10. Advanced Example: Student Management
+// ----------------------------
+
+class StudentRecord {
+    constructor(id, name, major) {
+        this.id = id;
+        this.name = name;
+        this.major = major;
+        this.grades = [];
+    }
+
+    addGrade(grade) {
+        this.grades.push(grade);
+    }
+
+    calculateAverage() {
+        if (this.grades.length === 0) return 0;
+        const sum = this.grades.reduce((total, grade) => total + grade, 0);
+        return sum / this.grades.length;
+    }
+
+    displayInfo() {
+        console.log(`ID: ${this.id}`);
+        console.log(`Name: ${this.name}`);
+        console.log(`Major: ${this.major}`);
+        console.log(`Grades: ${this.grades.join(", ")}`);
+        console.log(`Average: ${this.calculateAverage().toFixed(2)}`);
+    }
+}
+
+// Usage
+const studentRecord1 = new StudentRecord(1001, "Noura", "Computer Science");
+studentRecord1.addGrade(95);
+studentRecord1.addGrade(88);
+studentRecord1.addGrade(92);
+studentRecord1.displayInfo();
+
+// ============================================
+// End of Chapter 1Examples
+// ============================================
+</code></pre>
+        </div>
+    </div>
+</div>
+        <!-- Lesson 3 modal (Chapter 9: Events and Validations) -->
+        <div id="lesson3Modal" class="modal" aria-hidden="true">
+          <div class="modal-overlay" id="lesson3Overlay"></div>
+          <div class="modal-content" role="dialog" aria-modal="true">
+            <button class="modal-close" id="closeLesson3" aria-label="إغلاق">×</button>
+            <h2>الوحدة الثالثة — الفصل 9: JavaScript Events and Validations</h2>
+            <div class="code-block">
+              <pre><code>// ============================================
+        // Chapter 9: JavaScript Events and Validations
+        // ============================================
+
+        console.log("=== Chapter 9: JavaScript Events and Validations ===");
+
+        // ----------------------------
+        // 1. Introduction to Events
+        // ----------------------------
+        // Interactive web pages depend on events that happen in the browser.
+        // JavaScript uses an event-driven programming model.
+
+        // Create a container for all examples
+        const eventsContainer = document.createElement('div');
+        eventsContainer.id = 'eventsContainer';
+        eventsContainer.style.cssText = `
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        `;
+        document.body.appendChild(eventsContainer);
+
+        // Add title
+        const title = document.createElement('h1');
+        title.textContent = 'Chapter 9: JavaScript Events and Validations';
+        title.style.textAlign = 'center';
+        title.style.color = '#333';
+        eventsContainer.appendChild(title);
+
+        // ----------------------------
+        // 2. Event Listeners - Basic Syntax
+        // ----------------------------
+        const section1 = createSection('1. Event Listeners - Basic Syntax');
+        eventsContainer.appendChild(section1);
+
+        const eventBtn = document.createElement('button');
+        eventBtn.textContent = 'Click Me (addEventListener)';
+        eventBtn.id = 'eventBtn';
+        eventBtn.style.cssText = `
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        `;
+
+        // Using addEventListener
+        eventBtn.addEventListener('click', function() {
+            console.log('Button clicked using addEventListener!');
+            eventBtn.textContent = 'Clicked! ' + new Date().toLocaleTimeString();
+            eventBtn.style.backgroundColor = '#45a049';
+        });
+
+        section1.appendChild(eventBtn);
+
+        // ----------------------------
+        // 3. Inline Event Handlers Example
+        // ----------------------------
+        const section2 = createSection('2. Inline Event Handlers');
+        eventsContainer.appendChild(section2);
+
+        const inlineBtn = document.createElement('button');
+        inlineBtn.textContent = 'Click Me (onclick attribute)';
+        inlineBtn.setAttribute('onclick', "handleInlineClick()");
+        inlineBtn.style.cssText = eventBtn.style.cssText;
+        inlineBtn.style.backgroundColor = '#2196F3';
+
+        section2.appendChild(inlineBtn);
+
+        // Function for inline handler
+        window.handleInlineClick = function() {
+            console.log('Button clicked using onclick attribute!');
+            inlineBtn.textContent = 'Inline Click! ' + new Date().toLocaleTimeString();
+            inlineBtn.style.backgroundColor = '#1976D2';
+        };
+
+        // ----------------------------
+        // 4. Mouse Events
+        // ----------------------------
+        const section3 = createSection('3. Mouse Events');
+        eventsContainer.appendChild(section3);
+
+        const mouseDemo = document.createElement('div');
+        mouseDemo.id = 'mouseDemo';
+        mouseDemo.style.cssText = `
+            padding: 30px;
+            margin: 15px;
+            background-color: #f0f0f0;
+            border: 2px dashed #ccc;
+            text-align: center;
+            min-height: 100px;
+            border-radius: 5px;
+        `;
+        mouseDemo.innerHTML = '<p>Hover, click, or double-click in this area</p>';
+
+        // Mouse events
+        mouseDemo.addEventListener('mouseover', function() {
+            mouseDemo.style.backgroundColor = '#FFEB3B';
+            mouseDemo.querySelector('p').textContent = 'Mouse over!';
+        });
+
+        mouseDemo.addEventListener('mouseout', function() {
+            mouseDemo.style.backgroundColor = '#f0f0f0';
+            mouseDemo.querySelector('p').textContent = 'Mouse out!';
+        });
+
+        mouseDemo.addEventListener('click', function() {
+            mouseDemo.style.borderColor = '#4CAF50';
+            mouseDemo.querySelector('p').textContent = 'Clicked! ' + new Date().toLocaleTimeString();
+        });
+
+        mouseDemo.addEventListener('dblclick', function() {
+            mouseDemo.style.backgroundColor = '#FF9800';
+            mouseDemo.querySelector('p').textContent = 'Double Clicked!';
+        });
+
+        section3.appendChild(mouseDemo);
+
+        // ----------------------------
+        // 5. Keyboard Events
+        // ----------------------------
+        const section4 = createSection('4. Keyboard Events');
+        eventsContainer.appendChild(section4);
+
+        const keyboardDemo = document.createElement('div');
+        keyboardDemo.style.cssText = `
+            margin: 15px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 5px;
+        `;
+
+        keyboardDemo.innerHTML = `
+            <p>Try typing in the input field:</p>
+            <input type="text" id="keyInput" placeholder="Press any key..." style="padding: 8px; width: 100%; box-sizing: border-box;">
+            <div id="keyInfo" style="margin-top: 10px; padding: 10px; background-color: white; border-radius: 3px;"></div>
+        `;
+
+        const keyInput = keyboardDemo.querySelector('#keyInput');
+        const keyInfo = keyboardDemo.querySelector('#keyInfo');
+
+        keyInput.addEventListener('keydown', function(e) {
+            keyInfo.innerHTML = `Keydown: <strong>${e.key}</strong> (Code: ${e.code})`;
+            keyInfo.style.color = '#F44336';
+        });
+
+        keyInput.addEventListener('keypress', function(e) {
+            const char = document.createElement('div');
+            char.textContent = `Keypress: Character "${e.key}"`;
+            char.style.color = '#2196F3';
+            keyInfo.appendChild(char);
+        });
+
+        keyInput.addEventListener('keyup', function(e) {
+            const up = document.createElement('div');
+            up.textContent = `Keyup: Key "${e.key}" released`;
+            up.style.color = '#4CAF50';
+            keyInfo.appendChild(up);
+        });
+
+        section4.appendChild(keyboardDemo);
+
+        // ----------------------------
+        // 6. Focus Events
+        // ----------------------------
+        const section5 = createSection('5. Focus Events');
+        eventsContainer.appendChild(section5);
+
+        const focusDemo = document.createElement('div');
+        focusDemo.style.cssText = `
+            margin: 15px;
+            padding: 15px;
+            background-color: #e3f2fd;
+            border-radius: 5px;
+        `;
+
+        focusDemo.innerHTML = `
+            <p>Focus and blur events:</p>
+            <input type="text" id="focusInput1" placeholder="Click here (Input 1)" style="padding: 8px; margin: 5px; width: 45%;">
+            <input type="text" id="focusInput2" placeholder="Then click here (Input 2)" style="padding: 8px; margin: 5px; width: 45%;">
+            <div id="focusStatus" style="margin-top: 10px; padding: 10px; background-color: white; border-radius: 3px; min-height: 60px;"></div>
+        `;
+
+        const focusInput1 = focusDemo.querySelector('#focusInput1');
+        const focusInput2 = focusDemo.querySelector('#focusInput2');
+        const focusStatus = focusDemo.querySelector('#focusStatus');
+
+        function updateFocusStatus(message, color) {
+            const div = document.createElement('div');
+            div.textContent = new Date().toLocaleTimeString() + ': ' + message;
+            div.style.color = color;
+            focusStatus.appendChild(div);
+        }
+
+        focusInput1.addEventListener('focus', function() {
+            focusInput1.style.backgroundColor = '#E8F5E9';
+            updateFocusStatus('Input 1 gained focus', '#4CAF50');
+        });
+
+        focusInput1.addEventListener('blur', function() {
+            focusInput1.style.backgroundColor = '';
+            updateFocusStatus('Input 1 lost focus', '#F44336');
+        });
+
+        focusInput2.addEventListener('focus', function() {
+            focusInput2.style.backgroundColor = '#FFF3E0';
+            updateFocusStatus('Input 2 gained focus', '#FF9800');
+        });
+
+        focusInput2.addEventListener('blur', function() {
+            focusInput2.style.backgroundColor = '';
+            updateFocusStatus('Input 2 lost focus', '#F44336');
+        });
+
+        section5.appendChild(focusDemo);
+
+        // ----------------------------
+        // 7. Form Events
+        // ----------------------------
+        const section6 = createSection('6. Form Events');
+        eventsContainer.appendChild(section6);
+
+        const formDemo = document.createElement('form');
+        formDemo.id = 'demoForm';
+        formDemo.style.cssText = `
+            margin: 15px;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+        `;
+
+        formDemo.innerHTML = `
+            <h3>User Registration Form</h3>
+    
+            <div style="margin-bottom: 15px;">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" 
+                       placeholder="Enter username" 
+                       style="padding: 8px; width: 100%; box-sizing: border-box;">
+                <div id="usernameError" style="color: red; font-size: 12px;"></div>
+            </div>
+    
+            <div style="margin-bottom: 15px;">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" 
+                       placeholder="Enter email" 
+                       style="padding: 8px; width: 100%; box-sizing: border-box;">
+                <div id="emailError" style="color: red; font-size: 12px;"></div>
+            </div>
+    
+            <div style="margin-bottom: 15px;">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" 
+                       placeholder="Enter password" 
+                       style="padding: 8px; width: 100%; box-sizing: border-box;">
+                <div id="passwordError" style="color: red; font-size: 12px;"></div>
+            </div>
+    
+            <div style="margin-bottom: 15px;">
+                <label for="country">Country:</label>
+                <select id="country" name="country" style="padding: 8px; width: 100%;">
+                    <option value="">Select a country</option>
+                    <option value="sa">Saudi Arabia</option>
+                    <option value="us">United States</option>
+                    <option value="uk">United Kingdom</option>
+                </select>
+            </div>
+    
+            <div style="margin-bottom: 15px;">
+                <label>
+                    <input type="checkbox" id="terms" name="terms">
+                    I agree to the terms and conditions
+                </label>
+                <div id="termsError" style="color: red; font-size: 12px;"></div>
+            </div>
+    
+            <button type="submit" style="padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Submit Form
+            </button>
+            <button type="button" id="resetBtn" style="padding: 10px 20px; margin-left: 10px; background-color: #f44336; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Reset Form
+            </button>
+    
+            <div id="formStatus" style="margin-top: 15px; padding: 10px; background-color: white; border-radius: 3px;"></div>
+        `;
+
+        // Form elements
+        const usernameInput = formDemo.querySelector('#username');
+        const emailInput = formDemo.querySelector('#email');
+        const passwordInput = formDemo.querySelector('#password');
+        const countrySelect = formDemo.querySelector('#country');
+        const termsCheckbox = formDemo.querySelector('#terms');
+        const formStatus = formDemo.querySelector('#formStatus');
+
+        // Input event (real-time validation)
+        usernameInput.addEventListener('input', function() {
+            const errorDiv = formDemo.querySelector('#usernameError');
+            if (usernameInput.value.length < 3) {
+                errorDiv.textContent = 'Username must be at least 3 characters';
+                usernameInput.style.borderColor = 'red';
+            } else {
+                errorDiv.textContent = '';
+                usernameInput.style.borderColor = '#4CAF50';
+            }
+        });
+
+        // Change event (for select)
+        countrySelect.addEventListener('change', function() {
+            console.log('Country changed to:', countrySelect.value);
+            formStatus.textContent = `Selected country: ${countrySelect.options[countrySelect.selectedIndex].text}`;
+        });
+
+        // Form submit event
+        formDemo.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent actual form submission
+    
+            let isValid = true;
+            const errors = [];
+    
+            // Validation
+            if (usernameInput.value.length < 3) {
+                errors.push('Username must be at least 3 characters');
+                isValid = false;
+            }
+    
+            if (!emailInput.value.includes('@')) {
+                errors.push('Please enter a valid email address');
+                isValid = false;
+            }
+    
+            if (passwordInput.value.length < 6) {
+                errors.push('Password must be at least 6 characters');
+                isValid = false;
+            }
+    
+            if (!termsCheckbox.checked) {
+                errors.push('You must agree to the terms and conditions');
+                isValid = false;
+            }
+    
+            if (isValid) {
+                formStatus.style.color = '#4CAF50';
+                formStatus.innerHTML = '<strong>Form submitted successfully!</strong><br>Data would be sent to server in real application.';
+                console.log('Form data:', {
+                    username: usernameInput.value,
+                    email: emailInput.value,
+                    password: passwordInput.value,
+                    country: countrySelect.value
+                });
+        
+                // In real app, you would send data to server here
+                // fetch('/submit', { method: 'POST', body: JSON.stringify(data) })
+            } else {
+                formStatus.style.color = '#f44336';
+                formStatus.innerHTML = '<strong>Validation errors:</strong><br>' + errors.join('<br>');
+            }
+        });
+
+        // Reset button
+        formDemo.querySelector('#resetBtn').addEventListener('click', function() {
+            formDemo.reset();
+            formStatus.textContent = 'Form has been reset';
+            formStatus.style.color = '#2196F3';
+    
+            // Clear error styles
+            [usernameInput, emailInput, passwordInput].forEach(input => {
+                input.style.borderColor = '';
+            });
+        });
+
+        section6.appendChild(formDemo);
+
+        // ----------------------------
+        // 8. Event Delegation
+        // ----------------------------
+        const section7 = createSection('7. Event Delegation');
+        eventsContainer.appendChild(section7);
+
+        const delegationDemo = document.createElement('div');
+        delegationDemo.style.cssText = `
+            margin: 15px;
+            padding: 20px;
+            background-color: #f3e5f5;
+            border-radius: 5px;
+        `;
+
+        delegationDemo.innerHTML = `
+            <h3>Dynamic List with Event Delegation</h3>
+            <p>Click on any item to remove it. Add new items using the form below.</p>
+    
+            <div style="margin-bottom: 15px;">
+                <input type="text" id="newItemInput" placeholder="Enter new item" style="padding: 8px; width: 70%;">
+                <button id="addItemBtn" style="padding: 8px 15px; margin-left: 10px; background-color: #9C27B0; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Add Item
+                </button>
+            </div>
+    
+            <ul id="itemList" style="list-style-type: none; padding: 0; min-height: 100px; background-color: white; padding: 15px; border-radius: 5px;">
+                <li>Item 1 <button class="delete-btn">Delete</button></li>
+                <li>Item 2 <button class="delete-btn">Delete</button></li>
+                <li>Item 3 <button class="delete-btn">Delete</button></li>
+                <li>Item 4 <button class="delete-btn">Delete</button></li>
+            </ul>
+    
+            <div id="delegationStatus" style="margin-top: 10px; padding: 10px; background-color: white; border-radius: 3px;"></div>
+        `;
+
+        const itemList = delegationDemo.querySelector('#itemList');
+        const newItemInput = delegationDemo.querySelector('#newItemInput');
+        const addItemBtn = delegationDemo.querySelector('#addItemBtn');
+        const delegationStatus = delegationDemo.querySelector('#delegationStatus');
+
+        // EVENT DELEGATION: Single event listener on parent
+        itemList.addEventListener('click', function(e) {
+            // Check if the clicked element is a delete button
+            if (e.target.classList.contains('delete-btn')) {
+                const listItem = e.target.parentElement;
+                const itemText = listItem.firstChild.textContent.trim();
+        
+                delegationStatus.textContent = `Removed: ${itemText}`;
+                delegationStatus.style.color = '#f44336';
+        
+                listItem.remove();
+            }
+    
+            // Check if the clicked element is a list item (not the button)
+            if (e.target.tagName === 'LI' && !e.target.querySelector('button').contains(e.target)) {
+                e.target.style.backgroundColor = '#E1BEE7';
+                setTimeout(() => {
+                    e.target.style.backgroundColor = '';
+                }, 500);
+            }
+        });
+
+        // Add new item
+        addItemBtn.addEventListener('click', function() {
+            const newItemText = newItemInput.value.trim();
+            if (newItemText) {
+                const li = document.createElement('li');
+                li.textContent = newItemText + ' ';
+        
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Delete';
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.style.cssText = `
+                    margin-left: 10px;
+                    padding: 2px 8px;
+                    background-color: #f44336;
+                    color: white;
+                    border: none;
+                    border-radius: 3px;
+                    cursor: pointer;
+                    font-size: 12px;
+                `;
+        
+                li.appendChild(deleteBtn);
+                itemList.appendChild(li);
+        
+                delegationStatus.textContent = `Added: ${newItemText}`;
+                delegationStatus.style.color = '#4CAF50';
+                newItemInput.value = '';
+            }
+        });
+
+        // Add items with Enter key
+        newItemInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addItemBtn.click();
+            }
+        });
+
+        section7.appendChild(delegationDemo);
+
+        // ----------------------------
+        // 9. Window and Document Events
+        // ----------------------------
+        const section8 = createSection('8. Window and Document Events');
+        eventsContainer.appendChild(section8);
+
+        const windowDemo = document.createElement('div');
+        windowDemo.style.cssText = `
+            margin: 15px;
+            padding: 20px;
+            background-color: #e8eaf6;
+            border-radius: 5px;
+        `;
+
+        windowDemo.innerHTML = `
+            <div id="windowInfo" style="padding: 15px; background-color: white; border-radius: 5px; margin-bottom: 15px;">
+                <p>Window Size: <span id="windowSize">Calculating...</span></p>
+                <p>Scroll Position: <span id="scrollPosition">0</span></p>
+                <p>Page Loaded: <span id="loadTime">Not loaded yet</span></p>
+            </div>
+    
+            <div style="height: 200px; overflow-y: scroll; padding: 10px; background-color: white; border: 1px solid #ddd;">
+                <h4>Scrollable Area</h4>
+                ${Array.from({length: 20}, (_, i) => `<p>Item ${i + 1}: Scroll to see events</p>`).join('')}
+            </div>
+        `;
+
+        const windowSize = windowDemo.querySelector('#windowSize');
+        const scrollPosition = windowDemo.querySelector('#scrollPosition');
+        const loadTime = windowDemo.querySelector('#loadTime');
+
+        // Window resize event
+        window.addEventListener('resize', function() {
+            windowSize.textContent = `${window.innerWidth} x ${window.innerHeight}`;
+        });
+
+        // Scroll event
+        windowDemo.querySelector('div[style*="scroll"]').addEventListener('scroll', function(e) {
+            scrollPosition.textContent = `Top: ${e.target.scrollTop}px`;
+        });
+
+        // Page load event
+        window.addEventListener('load', function() {
+            loadTime.textContent = new Date().toLocaleTimeString();
+            windowSize.textContent = `${window.innerWidth} x ${window.innerHeight}`;
+        });
+
+        // DOMContentLoaded event
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM fully loaded and parsed');
+        });
+
+        section8.appendChild(windowDemo);
+
+        // ----------------------------
+        // 10. Media Events (Audio Example)
+        // ----------------------------
+        const section9 = createSection('9. Media Events (Audio Example)');
+        eventsContainer.appendChild(section9);
+
+        const mediaDemo = document.createElement('div');
+        mediaDemo.style.cssText = `
+            margin: 15px;
+            padding: 20px;
+            background-color: #e0f7fa;
+            border-radius: 5px;
+        `;
+
+        mediaDemo.innerHTML = `
+            <h3>Audio Player with Events</h3>
+    
+            <audio id="audioPlayer" controls style="width: 100%;">
+                <!-- You can add actual audio source here -->
+            </audio>
+    
+            <div id="mediaStatus" style="margin-top: 15px; padding: 10px; background-color: white; border-radius: 5px; min-height: 80px;">
+                <p>Audio events will be displayed here</p>
+            </div>
+    
+            <div style="margin-top: 15px;">
+                <button id="playBtn" style="padding: 8px 15px; margin-right: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Play
+                </button>
+                <button id="pauseBtn" style="padding: 8px 15px; margin-right: 10px; background-color: #FF9800; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Pause
+                </button>
+                <button id="stopBtn" style="padding: 8px 15px; background-color: #f44336; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Stop
+                </button>
+            </div>
+        `;
+
+        const audioPlayer = mediaDemo.querySelector('#audioPlayer');
+        const mediaStatus = mediaDemo.querySelector('#mediaStatus');
+        const playBtn = mediaDemo.querySelector('#playBtn');
+        const pauseBtn = mediaDemo.querySelector('#pauseBtn');
+        const stopBtn = mediaDemo.querySelector('#stopBtn');
+
+        // Create a simple audio context for demo (optional)
+        try {
+            // Add a default audio source for demonstration
+            const source = document.createElement('source');
+            source.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+            source.type = 'audio/mpeg';
+            audioPlayer.appendChild(source);
+        } catch(e) {
+            console.log('Note: Using demo audio URL');
+        }
+
+        // Media events
+        audioPlayer.addEventListener('play', function() {
+            addMediaStatus('Audio started playing', '#4CAF50');
+        });
+
+        audioPlayer.addEventListener('pause', function() {
+            addMediaStatus('Audio paused', '#FF9800');
+        });
+
+        audioPlayer.addEventListener('ended', function() {
+            addMediaStatus('Audio finished playing', '#f44336');
+        });
+
+        audioPlayer.addEventListener('timeupdate', function() {
+            const timeDiv = document.createElement('div');
+            timeDiv.textContent = `Time: ${Math.floor(audioPlayer.currentTime)}s / ${Math.floor(audioPlayer.duration)}s`;
+            timeDiv.style.fontSize = '12px';
+            timeDiv.style.color = '#666';
+            mediaStatus.appendChild(timeDiv);
+        });
+
+        // Control buttons
+        playBtn.addEventListener('click', function() {
+            audioPlayer.play();
+        });
+
+        pauseBtn.addEventListener('click', function() {
+            audioPlayer.pause();
+        });
+
+        stopBtn.addEventListener('click', function() {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            addMediaStatus('Audio stopped', '#f44336');
+        });
+
+        function addMediaStatus(message, color) {
+            const div = document.createElement('div');
+            div.textContent = new Date().toLocaleTimeString() + ': ' + message;
+            div.style.color = color;
+            mediaStatus.appendChild(div);
+        }
+
+        section9.appendChild(mediaDemo);
+
+        // ----------------------------
+        // Helper Functions
+        // ----------------------------
+        function createSection(title) {
+            const section = document.createElement('div');
+            section.style.cssText = `
+                margin: 25px 0;
+                padding: 15px;
+                background-color: white;
+                border-left: 4px solid #4CAF50;
+                border-radius: 3px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            `;
+    
+            const sectionTitle = document.createElement('h2');
+            sectionTitle.textContent = title;
+            sectionTitle.style.cssText = `
+                margin-top: 0;
+                color: #333;
+                font-size: 18px;
+                border-bottom: 1px solid #eee;
+                padding-bottom: 8px;
+            `;
+    
+            section.appendChild(sectionTitle);
+            return section;
+        }
+
+        // ----------------------------
+        // Initialize
+        // ----------------------------
+        console.log('All event examples are ready!');
+
+        // Trigger initial window size display
+        window.dispatchEvent(new Event('resize'));
+
+        // Add some initial form validation messages
+        setTimeout(() => {
+            console.log('\n=== Event Types Available ===');
+            console.log('1. Mouse Events: click, dblclick, mouseover, mouseout');
+            console.log('2. Keyboard Events: keydown, keypress, keyup');
+            console.log('3. Focus Events: focus, blur');
+            console.log('4. Form Events: submit, change, input');
+            console.log('5. Window Events: resize, scroll, load');
+            console.log('6. Media Events: play, pause, ended');
+            console.log('7. Event Delegation: Single listener for multiple elements');
+        }, 1000);
+        // ----------------------------
+        // DOM Dynamic List Example (user snippet)
+        // ----------------------------
+        (function(){
+            const container = document.createElement('div');
+            container.style.cssText = 'padding:10px;margin:10px 0;background:#fff;border-radius:6px;';
+            container.innerHTML = '<h2>DOM Dynamic List</h2><button id="runDemoBtn">Run</button><div id="output"></div>';
+            document.body.appendChild(container);
+
+            function runDemo() {
+                const output = container.querySelector('#output');
+                output.innerHTML = '';
+
+                const ul = document.createElement('ul');
+                for (let i = 1; i <= 3; i++) {
+                    const li = document.createElement('li');
+                    li.textContent = 'Item ' + i;
+                    ul.appendChild(li);
+                }
+
+                output.appendChild(ul);
+            }
+
+            const btn = container.querySelector('#runDemoBtn');
+            if (btn) btn.addEventListener('click', runDemo);
+            window.runDemo = runDemo;
+        })();
+        </code></pre>
+            </div>
+          </div>
+        </div>
+
+<!-- Lesson 2 modal (Chapter 8: DOM examples) -->
+<div id="lesson2Modal" class="modal" aria-hidden="true">
+  <div class="modal-overlay" id="lesson2Overlay"></div>
+  <div class="modal-content" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeLesson2" aria-label="إغلاق">×</button>
+    <h2>الوحدة الثانية — الفصل 8: Document Object Model (DOM)</h2>
+    <div class="code-block">
+      <pre><code>// ============================================
+// Chapter 8: Document Object Model (DOM)
+// ============================================
+
+// ----------------------------
+// 1. What is the DOM?
+// ----------------------------
+// The Document Object Model (DOM) is an interface that allows programs and scripts 
+// to access and modify the content, style, and structure of a document.
+
+console.log("=== DOM Introduction ===");
+
+// ----------------------------
+// 2. DOM Tree Structure
+// ----------------------------
+// When a browser loads an HTML document, it converts it into a tree structure made of objects.
+// The document object is the root of the DOM tree.
+
+console.log("Document object:", document);
+console.log("Document title:", document.title);
+console.log("Document URL:", document.URL);
+
+// ----------------------------
+// 3. Types of Nodes in DOM
+// ----------------------------
+// Element Nodes: Represent HTML tags
+// Attribute Nodes: Represent attributes like href, src, id, class
+// Text Nodes: Represent text content
+// Document Nodes: Represent the entire document
+// Comment Nodes: Represent comments
+
+// ----------------------------
+// 4. Selecting Elements
+// ----------------------------
+
+console.log("\n=== Selecting Elements ===");
+
+// Method 1: getElementById()
+// Selects element by its unique ID
+const elementById = document.getElementById("content");
+console.log("Element by ID:", elementById);
+
+// Example: Changing style with getElementById
+if (elementById) {
+    elementById.style.background = "blue";
+    elementById.style.color = "white";
+    elementById.style.padding = "10px";
+}
+
+// Method 2: getElementsByClassName()
+// Returns HTMLCollection of elements with specified class
+const elementsByClass = document.getElementsByClassName("myClass");
+console.log("Elements by Class:", elementsByClass);
+
+// Convert HTMLCollection to array to use array methods
+const classArray = Array.from(elementsByClass);
+classArray.forEach((el, index) => {
+    el.style.border = "2px solid green";
+    el.textContent = `Element ${index + 1} with class 'myClass'`;
+});
+
+// Method 3: getElementsByTagName()
+// Returns HTMLCollection of elements with specified tag
+const paragraphs = document.getElementsByTagName("p");
+console.log("Paragraph elements:", paragraphs);
+
+const pArray = Array.from(paragraphs);
+pArray.forEach((p, index) => {
+    p.style.fontSize = `${16 + index}px`;
+});
+
+// Method 4: querySelector()
+// Selects FIRST element matching CSS selector
+const firstPara = document.querySelector("p");
+console.log("First paragraph:", firstPara);
+
+const firstBox = document.querySelector(".box");
+console.log("First element with class 'box':", firstBox);
+
+const firstListItem = document.querySelector("ul li");
+console.log("First list item:", firstListItem);
+
+// Method 5: querySelectorAll()
+// Selects ALL elements matching CSS selector
+const allParagraphs = document.querySelectorAll("p");
+console.log("All paragraphs (NodeList):", allParagraphs);
+
+allParagraphs.forEach((p, index) => {
+    p.style.margin = "5px";
+    p.dataset.index = index; // Add data attribute
+});
+
+const allBoxes = document.querySelectorAll(".box");
+console.log("All elements with class 'box':", allBoxes);
+
+// ----------------------------
+// 5. Changing HTML Elements
+// ----------------------------
+
+console.log("\n=== Changing HTML Elements ===");
+
+// Example 1: Get HTML content
+const myElement = document.getElementById("myId");
+if (myElement) {
+    console.log("HTML content:", myElement.innerHTML);
+    console.log("Text content:", myElement.textContent);
+}
+
+// Example 2: Get attribute value
+const link = document.querySelector("a");
+if (link) {
+    console.log("Href attribute:", link.getAttribute("href"));
+    console.log("Direct access:", link.href);
+}
+
+// Example 3: Set CSS style
+const styleElement = document.getElementById("styleDemo");
+if (styleElement) {
+    styleElement.style.color = "red";
+    styleElement.style.fontWeight = "bold";
+    styleElement.style.backgroundColor = "#f0f0f0";
+}
+
+// Example 4: Set text content
+const textElement = document.getElementById("textDemo");
+if (textElement) {
+    textElement.textContent = "This text was changed by JavaScript!";
+}
+
+// Example 5: Set class name
+const classElement = document.getElementById("classDemo");
+if (classElement) {
+    classElement.className = "new-class active highlighted";
+    // Or use classList for better control
+    classElement.classList.add("additional-class");
+    classElement.classList.remove("old-class");
+    classElement.classList.toggle("toggled");
+}
+
+// ----------------------------
+// 6. Adding and Deleting Elements
+// ----------------------------
+
+console.log("\n=== Adding and Deleting Elements ===");
+
+// Create a container for our examples
+const demoContainer = document.createElement("div");
+demoContainer.id = "demoContainer";
+demoContainer.style.border = "2px dashed #ccc";
+demoContainer.style.padding = "20px";
+demoContainer.style.margin = "20px 0";
+document.body.appendChild(demoContainer);
+
+// Example 1: Create element
+const newDiv = document.createElement("div");
+newDiv.id = "newDiv";
+newDiv.textContent = "This is a newly created div element";
+newDiv.style.padding = "10px";
+newDiv.style.backgroundColor = "#e0e0e0";
+demoContainer.appendChild(newDiv);
+
+// Example 2: Create element with attributes
+const newLink = document.createElement("a");
+newLink.href = "https://www.example.com";
+newLink.textContent = "Visit Example.com";
+newLink.target = "_blank";
+newLink.style.display = "block";
+newLink.style.margin = "10px 0";
+demoContainer.appendChild(newLink);
+
+// Example 3: Remove element
+const removeButton = document.createElement("button");
+removeButton.textContent = "Remove New Div";
+removeButton.style.margin = "10px";
+removeButton.onclick = function() {
+    if (document.getElementById("newDiv")) {
+        demoContainer.removeChild(newDiv);
+        console.log("Element removed successfully");
+    }
+};
+demoContainer.appendChild(removeButton);
+
+// Example 4: Replace element
+const oldElement = document.createElement("div");
+oldElement.id = "oldElement";
+oldElement.textContent = "This is the old element";
+oldElement.style.padding = "10px";
+oldElement.style.backgroundColor = "#ffcccc";
+demoContainer.appendChild(oldElement);
+
+const replaceButton = document.createElement("button");
+replaceButton.textContent = "Replace Element";
+replaceButton.style.margin = "10px";
+replaceButton.onclick = function() {
+    const newElement = document.createElement("div");
+    newElement.id = "newElement";
+    newElement.textContent = "This is the NEW element!";
+    newElement.style.padding = "10px";
+    newElement.style.backgroundColor = "#ccffcc";
+    
+    demoContainer.replaceChild(newElement, oldElement);
+    console.log("Element replaced successfully");
+};
+demoContainer.appendChild(replaceButton);
+
+// Example 5: Insert element before another element
+const referenceElement = document.createElement("div");
+referenceElement.id = "referenceElement";
+referenceElement.textContent = "Reference Element (new elements will be inserted before this)";
+referenceElement.style.padding = "10px";
+referenceElement.style.backgroundColor = "#ccccff";
+demoContainer.appendChild(referenceElement);
+
+const insertButton = document.createElement("button");
+insertButton.textContent = "Insert Element Before";
+insertButton.style.margin = "10px";
+insertButton.onclick = function() {
+    const insertedElement = document.createElement("div");
+    insertedElement.textContent = "Inserted before reference element";
+    insertedElement.style.padding = "10px";
+    insertedElement.style.backgroundColor = "#ffffcc";
+    
+    demoContainer.insertBefore(insertedElement, referenceElement);
+    console.log("Element inserted before reference element");
+};
+demoContainer.appendChild(insertButton);
+
+// Example 6: Working with forms
+const formDemo = document.createElement("form");
+formDemo.id = "demoForm";
+formDemo.innerHTML = `
+    <h3>Form Example</h3>
+    <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name">
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email">
+    </div>
+    <button type="button" id="submitBtn">Submit</button>
+`;
+demoContainer.appendChild(formDemo);
+
+// Access form elements
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const submitBtn = document.getElementById("submitBtn");
+
+if (submitBtn) {
+    submitBtn.onclick = function() {
+        console.log("Form submitted!");
+        console.log("Name:", nameInput.value);
+        console.log("Email:", emailInput.value);
+        
+        // Clear form
+        nameInput.value = "";
+        emailInput.value = "";
+    };
+}
+
+// ----------------------------
+// 7. Event Handling Examples
+// ----------------------------
+
+console.log("\n=== Event Handling ===");
+
+// Create event demo section
+const eventDemo = document.createElement("div");
+eventDemo.id = "eventDemo";
+eventDemo.innerHTML = "<h3>Event Handling Demo</h3>";
+eventDemo.style.border = "2px solid #333";
+eventDemo.style.padding = "20px";
+eventDemo.style.margin = "20px 0";
+demoContainer.appendChild(eventDemo);
+
+// Click event
+const clickButton = document.createElement("button");
+clickButton.textContent = "Click Me!";
+clickButton.style.margin = "10px";
+clickButton.style.padding = "10px 20px";
+clickButton.onclick = function() {
+    console.log("Button clicked!");
+    eventDemo.style.backgroundColor = getRandomColor();
+};
+eventDemo.appendChild(clickButton);
+
+// Mouse events
+const hoverDiv = document.createElement("div");
+hoverDiv.textContent = "Hover over me!";
+hoverDiv.style.padding = "20px";
+hoverDiv.style.margin = "10px";
+hoverDiv.style.backgroundColor = "#f0f0f0";
+hoverDiv.style.cursor = "pointer";
+
+hoverDiv.onmouseover = function() {
+    hoverDiv.style.backgroundColor = "#ffcc00";
+    console.log("Mouse over div");
+};
+
+hoverDiv.onmouseout = function() {
+    hoverDiv.style.backgroundColor = "#f0f0f0";
+    console.log("Mouse out of div");
+};
+
+hoverDiv.onclick = function() {
+    hoverDiv.textContent = "Clicked! " + new Date().toLocaleTimeString();
+};
+eventDemo.appendChild(hoverDiv);
+
+// Input event
+const inputField = document.createElement("input");
+inputField.type = "text";
+inputField.placeholder = "Type something...";
+inputField.style.margin = "10px";
+inputField.style.padding = "5px";
+
+inputField.oninput = function(e) {
+    console.log("Input changed:", e.target.value);
+};
+
+inputField.onkeypress = function(e) {
+    if (e.key === "Enter") {
+        console.log("Enter pressed with value:", inputField.value);
+    }
+};
+eventDemo.appendChild(inputField);
+
+// ----------------------------
+// 8. Utility Functions
+// ----------------------------
+
+// Helper function to generate random color
+function getRandomColor() {
+    const letters = "0123456789ABCDEF";
+    let color = "#";
+    for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+    }
+    return color;
+}
+
+// Function to demonstrate DOM traversal
+function demonstrateTraversal() {
+    console.log("\n=== DOM Traversal ===");
+    
+    const element = document.getElementById("demoContainer");
+    if (element) {
+        console.log("Parent:", element.parentNode);
+        console.log("Children:", element.children);
+        console.log("First Child:", element.firstElementChild);
+        console.log("Last Child:", element.lastElementChild);
+        console.log("Next Sibling:", element.nextElementSibling);
+        console.log("Previous Sibling:", element.previousElementSibling);
+    }
+}
+
+// Call traversal demonstration
+demonstrateTraversal();
+
+// ----------------------------
+// 9. Complete Example: Dynamic List
+// ----------------------------
+
+console.log("\n=== Dynamic List Example ===");
+
+const listContainer = document.createElement("div");
+listContainer.innerHTML = "<h3>Dynamic List</h3>";
+listContainer.style.margin = "20px 0";
+demoContainer.appendChild(listContainer);
+
+// Create list
+const ul = document.createElement("ul");
+ul.id = "dynamicList";
+listContainer.appendChild(ul);
+
+// Add input and button for adding items
+const itemInput = document.createElement("input");
+itemInput.type = "text";
+itemInput.placeholder = "Enter item text";
+itemInput.style.marginRight = "10px";
+
+const addButton = document.createElement("button");
+addButton.textContent = "Add Item";
+addButton.onclick = function() {
+    if (itemInput.value.trim() !== "") {
+        const li = document.createElement("li");
+        li.textContent = itemInput.value;
+        
+        // Add delete button to each item
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.style.marginLeft = "10px";
+        deleteBtn.style.fontSize = "12px";
+        deleteBtn.onclick = function() {
+            ul.removeChild(li);
+        };
+        
+        li.appendChild(deleteBtn);
+        ul.appendChild(li);
+        itemInput.value = "";
+    }
+};
+
+listContainer.appendChild(itemInput);
+listContainer.appendChild(addButton);
+
+// Add initial items
+const initialItems = ["First item", "Second item", "Third item"];
+initialItems.forEach(itemText => {
+    const li = document.createElement("li");
+    li.textContent = itemText;
+    
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.style.marginLeft = "10px";
+    deleteBtn.style.fontSize = "12px";
+    deleteBtn.onclick = function() {
+        ul.removeChild(li);
+    };
+    
+    li.appendChild(deleteBtn);
+    ul.appendChild(li);
+});
+
+// ============================================
+// End of Chapter 8 Examples
+// ============================================
+
+console.log("\n=== Chapter 8 Complete ===");
+console.log("All DOM examples have been executed.");
+console.log("Check the page to see the visual results.");
+</code></pre>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
